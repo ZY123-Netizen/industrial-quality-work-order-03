@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "03-2 音频异常检测统一输出",
+  "type": "object",
+  "required": [
+    "sample_id",
+    "dataset_id",
+    "task_type",
+    "model_version",
+    "prediction",
+    "features"
+  ],
+  "properties": {
+    "sample_id": {
+      "type": "string"
+    },
+    "dataset_id": {
+      "type": "string",
+      "enum": [
+        "D04",
+        "D05"
+      ]
+    },
+    "task_type": {
+      "const": "audio_anomaly_detection"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "prediction": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "normal",
+            "abnormal"
+          ]
+        },
+        "anomaly_score": {
+          "type": "number"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "features": {
+      "type": "object",
+      "properties": {
+        "sample_rate": {
+          "type": "integer"
+        },
+        "duration_seconds": {
+          "type": "number"
+        }
+      }
+    },
+    "inference_time_ms": {
+      "type": "number"
+    }
+  },
+  "note": "anomaly_score 与 confidence 含义不同，须在接口文档明确计算方式，不得混用。"
+}

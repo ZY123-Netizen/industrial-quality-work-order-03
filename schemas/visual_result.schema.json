@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "03-1 视觉检测统一输出",
+  "type": "object",
+  "required": [
+    "sample_id",
+    "dataset_id",
+    "task_type",
+    "model_version",
+    "inspection_result"
+  ],
+  "properties": {
+    "sample_id": {
+      "type": "string"
+    },
+    "dataset_id": {
+      "type": "string",
+      "enum": [
+        "D01",
+        "D02",
+        "D03"
+      ]
+    },
+    "task_type": {
+      "const": "visual_inspection"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "inspection_result": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "OK",
+            "NG"
+          ]
+        },
+        "defects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "class_name": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "bbox": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "anomaly_score": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "measurements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "item": {
+                "type": "string"
+              },
+              "measured_mm": {
+                "type": "number"
+              },
+              "reference_mm": {
+                "type": "number"
+              },
+              "tolerance_min_mm": {
+                "type": "number"
+              },
+              "tolerance_max_mm": {
+                "type": "number"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "OK",
+                  "NG"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "note": "仅接口格式示例；不适用字段用 null 或空数组，不得伪造尺寸结果。"
+}

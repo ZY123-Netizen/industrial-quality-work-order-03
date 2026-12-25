@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "03-3 多模态数据关联",
+  "type": "object",
+  "required": [
+    "inspection_id",
+    "product_id",
+    "batch_id",
+    "pairing_type",
+    "visual_result_id",
+    "audio_result_id",
+    "timestamp"
+  ],
+  "properties": {
+    "inspection_id": {
+      "type": "string"
+    },
+    "product_id": {
+      "type": "string"
+    },
+    "batch_id": {
+      "type": "string"
+    },
+    "pairing_type": {
+      "type": "string",
+      "enum": [
+        "real",
+        "synthetic"
+      ]
+    },
+    "visual_result_id": {
+      "type": "string"
+    },
+    "audio_result_id": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "note": "real 需有真实产品/检测事件关联证据；synthetic 为模拟配对，不得作为真实多模态验收结论。"
+}

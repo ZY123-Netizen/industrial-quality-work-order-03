@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 原始数据与中间产物（不入库）
+datasets/*/raw/
+datasets/*/processed/
+datasets/calibration/
+datasets/real_pairs/
+datasets/synthetic_pairs/
+knowledge_base/documents/
+knowledge_base/chunks/
+knowledge_base/metadata/
+
+# 模型权重与向量索引
+*.pt
+*.pth
+*.onnx
+*.engine
+*.ckpt
+*.safetensors
+*.faiss
+*.bin
+
+# 日志、缓存与输出
+logs/
+cache/
+outputs/
+*.log
+.ipynb_checkpoints/
+
+# 报告与诊断产物（保留结构与模板，导出结果不入库）
+reports/*.pdf
+reports/*.html
+
+# 密钥与个人路径
+.env
+*.pem
+*.key

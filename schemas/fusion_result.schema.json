@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "03-3 多模态融合结果",
+  "type": "object",
+  "required": [
+    "inspection_id",
+    "fusion_result"
+  ],
+  "properties": {
+    "inspection_id": {
+      "type": "string"
+    },
+    "fusion_result": {
+      "type": "object",
+      "required": [
+        "quality_status",
+        "conflict_detected"
+      ],
+      "properties": {
+        "quality_status": {
+          "type": "string",
+          "enum": [
+            "OK",
+            "NG",
+            "REVIEW"
+          ]
+        },
+        "visual_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "measurement_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "audio_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "conflict_detected": {
+          "type": "boolean"
+        },
+        "review_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

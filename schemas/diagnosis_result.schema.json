@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "03-4 结构化质量诊断报告",
+  "type": "object",
+  "required": [
+    "inspection_id",
+    "product_info",
+    "quality_level",
+    "confidence_score",
+    "review_required"
+  ],
+  "properties": {
+    "inspection_id": {
+      "type": "string"
+    },
+    "product_info": {
+      "type": "object",
+      "properties": {
+        "product_id": {
+          "type": "string"
+        },
+        "product_type": {
+          "type": "string"
+        }
+      }
+    },
+    "inspection_summary": {
+      "type": "string"
+    },
+    "quality_level": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "NG",
+        "REVIEW"
+      ]
+    },
+    "visual_findings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "measurement_findings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "audio_findings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "fusion_result": {
+      "type": "object"
+    },
+    "possible_causes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidence_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "handling_suggestion": {
+      "type": "string"
+    },
+    "review_required": {
+      "type": "boolean"
+    }
+  },
+  "note": "无证据支撑的原因不得填入确定性结论；阈值需验证集校准，见 README 第 2.4 节。"
+}
