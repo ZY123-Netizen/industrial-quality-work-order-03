@@ -42,6 +42,7 @@ def mel_spectrogram(x, sr, n_mels=40, nperseg=512):
 
 
 def to_color(spec, size=(620, 320)):
+    spec = np.abs(spec)  # 兼容复数 STFT
     s = spec - spec.min()
     s = s / (s.max() + 1e-8)
     img = cv2.applyColorMap((s * 255).astype(np.uint8), cv2.COLORMAP_VIRIDIS)

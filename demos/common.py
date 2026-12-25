@@ -27,6 +27,28 @@ FONT_CANDIDATES = [
 ]
 
 
+def imread_cn(path, flag=1):
+    """中文路径安全的 cv2 读图"""
+    if cv2 is None:
+        return None
+    try:
+        data = np.fromfile(path, dtype=np.uint8)
+        return cv2.imdecode(data, flag)
+    except Exception:
+        return None
+
+
+def imwrite_cn(path, img):
+    """中文路径安全的 cv2 写图"""
+    if cv2 is None:
+        return False
+    ext = os.path.splitext(path)[1] or ".png"
+    ok, buf = cv2.imencode(ext, img)
+    if ok:
+        buf.tofile(path)
+    return bool(ok)
+
+
 def get_font(size=20):
     if Image is None:
         return None
