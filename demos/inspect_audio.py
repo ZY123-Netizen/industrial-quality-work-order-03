@@ -75,6 +75,7 @@ def main():
     kv("文件大小", "%.1f KB" % (os.path.getsize(path) / 1024))
     # 取前 6 秒做展示
     x_show = x[: int(sr * 6)]
+    f, t, Z = signal.stft(x_show, fs=sr, nperseg=512)
     if os.environ.get("NO_GUI") != "1":
         # 波形
         wave = np.zeros((240, 720, 3), dtype=np.uint8) + 25
@@ -83,8 +84,7 @@ def main():
         cv2.polylines(wave, [np.column_stack([np.arange(len(pts)), pts])], False, (0, 255, 120), 1)
         wave = cv2_put_cn(wave, "真实音频波形", (10, 6), (255, 255, 255), 15)
         show_window("读真实音频 · 波形", wave, 0, destroy=False)
-        # STFT / Mel / MFCC
-        f, t, Z = signal.stft(x_show, fs=sr, nperseg=512)
+        # STFT / Mel / MFCC（STFT 结果已在 if 外统一计算）
         stft_img = cv2_put_cn(to_color(20 * np.log1p(Z), (720, 300)), "STFT 频谱图", (10, 6), (255, 255, 255), 15)
         show_window("读真实音频 · STFT", stft_img, 0, destroy=False)
         mel, _ = mel_spectrogram(x_show, sr)
@@ -95,7 +95,6 @@ def main():
         show_window("读真实音频 · MFCC", mfcc_img, 0, destroy=False)
 
     # 演示用异常分数：高频能量占比（规则，非模型）
-    f = np.fft.rfftfreq(512, 1 / sr)
     Zm = np.abs(Z)
     high = float(Zm[f > 1000].sum() / (Zm.sum() + 1e-8))
     kv("高频能量占比(演示分数)", "%.4f" % high)
