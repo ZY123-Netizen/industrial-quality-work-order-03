@@ -253,3 +253,25 @@ uvicorn backend.main:app --reload --port 8000
 ## 9. 当前状态
 
 本目录为**工程骨架**：统一目录结构、接口契约、分工单说明、评测与工程规范已就位。数据集原始文件、模型代码与权重、评测脚本、接口实现、页面尚未接入。所有指标必须来自真实测试集上的模型输出，当前不提供任何占位或编造的数值。
+
+---
+
+## 10. 文档索引（按子工单）
+
+| 子工单 | 主文档 | 测试用例 | 其他 |
+| --- | --- | --- | --- |
+| 03-0 综合实战 | `docs/03-0-综合实战与端到端联调.md` | — | `demos/demo_03_0_main.py` |
+| 03-1 视觉 | `algorithms/vision/README.md`、`docs/03-1-视觉缺陷检测与精密测量.md` | `algorithms/vision/docs/test_cases.md`（V01—V12） | `algorithms/vision/configs/`、`src/`、`tests/` |
+| 03-2 音频 | `algorithms/audio/README.md`、`docs/03-2-水泵音频异常检测与跨工况泛化.md` | `algorithms/audio/docs/test_cases.md`（A01—A10） | `algorithms/audio/configs/`、`src/`、`tests/` |
+| 03-3 多模态融合 | `algorithms/fusion/README.md`、`docs/03-3-视觉与音频多模态融合质量判定.md` | `algorithms/fusion/docs/test_cases.md`（M01—M10）、`docs/fusion_rules.md` | `algorithms/fusion/configs/`、`src/`、`tests/` |
+| 03-4 智能诊断 | `algorithms/diagnosis/README.md`、`docs/03-4-VLM-RAG-Agent智能质量诊断与报告生成.md` | `algorithms/diagnosis/docs/test_cases.md`（G01—G12） | `algorithms/diagnosis/prompts/`、`workflows/`、`knowledge_base/`、`tests/injection/` |
+
+公共说明与模板：
+
+- `algorithms/README.md`：四个算法模块的定位、输入输出与统一约定
+- `schemas/`：5 个统一 Schema（`visual_result`、`audio_result`、`association`、`fusion_result`、`diagnosis_result`）
+- `datasets/README.md`：D01—D05 数据来源、目录约定与 synthetic 标记要求
+- `docs/experiment_record_template.md`：实验记录模板（03-0 §5.3 实验记录 9 项口径）
+- `docs/ai_usage_record_template.md`：AI 工具应用记录模板（每子工单至少 3 条）
+- `frontend/README.md`、`backend/README.md`、`models/README.md`、`experiments/README.md`、`reports/README.md`、`configs/README.md`、`tests/README.md`、`docker/README.md`：各工程目录职责与落地要求
+- `demos/`：可运行的流程演示程序（合成数据，不代表真实模型指标）
